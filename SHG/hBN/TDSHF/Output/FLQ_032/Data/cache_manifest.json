@@ -1,0 +1,93 @@
+{
+  "contents": "Canonical physical tables; complex display transforms are not cached.",
+  "recipe_version": 1,
+  "schema_version": 1,
+  "source": "/home/pillai/my_codes/yambo/Floqanalysis/scripts/Plots/Data",
+  "source_fingerprint": "bb5a7b62c42b96eb7c0b487903a8f815d7151ee94f6059f085f2d8c1cf61e821",
+  "tables": {
+    "FKS_FLQ_018_k1_nhighest": {
+      "rows": 72,
+      "sha256": "a916739a7a32bec52699af401ff69214652abbd7eb4f3aa34c07828ed3aecd48"
+    },
+    "P2omega_y": {
+      "rows": 395,
+      "sha256": "4d62041ec53462501e648a434f6f583a25d7186f76194e18fd357d5126c34ca0"
+    },
+    "bands_FLQ_018": {
+      "rows": 2548,
+      "sha256": "8739e847b52230108469bc1ffa5fd66bb12c86eb6eb7da52e704852ced3be3e1"
+    },
+    "candidate_cumulative_y": {
+      "rows": 896,
+      "sha256": "71399c758afdd54638fde6ac324d09dee92577d30a2ea1403843958b45b030ee"
+    },
+    "candidate_pathways_y": {
+      "rows": 30976,
+      "sha256": "45859db517f1bf2c70db6fa95b71b2bb53eafd35bd3bdd3afe603c97b5689674"
+    },
+    "candidate_spectrum_y": {
+      "rows": 64,
+      "sha256": "eba92dc8bd166fd2c32110d4d85b1b25616be75c070be337c4b3c81b96c5bece"
+    },
+    "chi2_complex_y": {
+      "rows": 534,
+      "sha256": "53990131bdb9f5ed5af95d0ae5741b11cbb29d44bfa23529a54133cd64ce7053"
+    },
+    "chi2_norm_y": {
+      "rows": 534,
+      "sha256": "53990131bdb9f5ed5af95d0ae5741b11cbb29d44bfa23529a54133cd64ce7053"
+    },
+    "decomposition_y": {
+      "rows": 64,
+      "sha256": "69945a65eec3c85bd7b1ef3573b786a305cc39d3e8a2b018906a8392e4839ffe"
+    },
+    "exciton_amplitudes_y": {
+      "rows": 7040,
+      "sha256": "566a3e56cac1dae12518c7ee0a4c7db3b2580722714fdad222deb0cfc1e614c1"
+    },
+    "exciton_cumulative_y": {
+      "rows": 896,
+      "sha256": "35d6c1300f9feedd227a256edad16b9357e31d13fec49a5e722942d5fec3e9a4"
+    },
+    "exciton_group_norms_y": {
+      "rows": 4480,
+      "sha256": "b7993317e1291625ae979701f49bf956767e29d7422564476f0b3631e2d87b5a"
+    },
+    "exciton_resonances_y": {
+      "rows": 5962,
+      "sha256": "f7b405020a4d90a61e5ead1cc751cda7d9b2eb92fa4c92eea770301f44b438b0"
+    },
+    "exciton_spectra_y": {
+      "rows": 2304,
+      "sha256": "c915371bf702460bcaa5fc2943fa2e4165e375c44b014dd5cc50d8727a08982a"
+    },
+    "exciton_totals_y": {
+      "rows": 64,
+      "sha256": "df67bb4bc4901fdca6dc340f5ac8e19c463cf2c8d27a6c22af31fcfb6706fc53"
+    },
+    "independent_model_candidate_y": {
+      "rows": 128,
+      "sha256": "7518f8304759cad736e1aee9152bed06ab9590585c3dc10d71576046ef2df853"
+    },
+    "intra_availability_y": {
+      "rows": 64,
+      "sha256": "3e87e06c18df0d75ab293fcc45b7acb17c89dc1f0a8c45df85de35936ac5b894"
+    },
+    "kernel_candidate_states_y": {
+      "rows": 1408,
+      "sha256": "98b54d73a068569b340be29486ed840f68bba2854af3939d9428c9495147d064"
+    },
+    "kernel_candidate_y": {
+      "rows": 64,
+      "sha256": "c1a09d87d5a4bf6567d00dbd9cf0267d42a9b49015537bde1d9b81b088753409"
+    },
+    "model_kernel_y": {
+      "rows": 64,
+      "sha256": "a30d820357d7bdfd9de6e523083d6fe20afd3990bb7347a2d0dde4de24f6a888"
+    },
+    "optical_channels_y": {
+      "rows": 576,
+      "sha256": "06a1db8d954f65e3db546f87c103c5a3c8013e0e6886cec80cc0090432012689"
+    }
+  }
+}
