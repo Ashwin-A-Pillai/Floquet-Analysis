@@ -1,7 +1,7 @@
 # Replot the published hBN SHG results
 
 This guide describes `SHG/hBN/TDSHF/Output` at repository commit
-[`70c89a5`](https://github.com/Ashwin-A-Pillai/Floquet-Analysis/tree/70c89a5bcfb17ab0d0a529294e660e104bda1410/SHG/hBN/TDSHF/Output).
+[`3d906cb`](https://github.com/Ashwin-A-Pillai/Floquet-Analysis/tree/3d906cbe57bb18a655367126c3480ce1e1804c5b/SHG/hBN/TDSHF/Output).
 The numerical results and figures are already stored in the repository. The
 commands below read those results; they do not run a new electronic-structure
 calculation.
@@ -25,8 +25,9 @@ bash run_plots.sh "$OUTPUT_ROOT"
 
 **Set `DATA` explicitly:** this repository layout has `FLQ_018/Data`, but no
 shared `Data` directory beside the scripts. Each of the five published `Data`
-folders contains the same complete frequency scan, so one folder supplies all
-the examples below. `frequency_index.csv` lists the calculation identifiers and
+folders contains the same complete 64-frequency `plot_data.npz` scan.
+The separate `bz_maps.npz` in each folder contains only that folder's driving
+frequency; the two archives are not interchangeable. `frequency_index.csv` lists the calculation identifiers and
 their photon energies; `table_index.csv` lists the logical tables.
 
 Results go to `Replots/FLQ_018/Data` and `Replots/FLQ_018/Img`. Images are
@@ -83,6 +84,92 @@ PLOT_SCRIPTS="chi_complex.py decomposition.py exciton_spectra.py" \
     bash run_plots.sh "$OUTPUT_ROOT"
 ```
 
+## Full Brillouin-zone (BZ) maps
+
+The five published calculation directories contain momentum-resolved data on
+an $18\times18$ full electronic BZ mesh (324 points) for the three displayed
+exciton groups $\{1,2\}$, $\{3,4\}$ and $\{6\}$ and all other retained groups.
+The four principal peaks and the intermediate sample are:
+
+| Sample | Calculation | Driving photon energy (eV) |
+|---|---|---:|
+| P1 | `FLQ_011` | 3.012316 |
+| I (not a peak) | `FLQ_015` | 3.258621 |
+| P2 | `FLQ_018` | 3.455666 |
+| P3 | `FLQ_032` | 5.967982 |
+| P4 | `FLQ_039` | 6.854681 |
+
+### Use the revised `run_bz.sh`
+
+Place the accompanying updated launcher beside `plot_bz.py`. It first uses a
+shared master archive at `Data/bz_maps.npz` when present; otherwise, it
+recognizes each published `FLQ_***/Data/bz_maps.npz` automatically. From
+`SHG/hBN/TDSHF/Output`:
+
+```bash
+export OUTPUT_ROOT="$PWD/Replots"
+bash run_bz.sh "$OUTPUT_ROOT"
+```
+
+With the published per-frequency archives, this plots the five available
+frequencies. With the complete 64-frequency master archive, it plots all 64.
+To select only particular frequencies:
+
+```bash
+bash run_bz.sh "$OUTPUT_ROOT" FLQ_011 FLQ_015 FLQ_018 FLQ_032 FLQ_039
+```
+
+An explicit master NPZ elsewhere can be provided with
+`BZ_DATA=/path/to/bz_maps.npz bash run_bz.sh "$OUTPUT_ROOT"`.
+Each frequency gets its own `Data` and `Img` directories under the output root.
+`Data` contains the corresponding compact single-frequency archive, integration
+checks and provenance. `Img` contains the three map families in PNG and PDF.
+No external calculation databases are required for these plots.
+
+### Use the published Python plotter directly (also works with the older launcher)
+
+The original launcher at the commit linked above expects a master
+`Data/bz_maps.npz`, which is not present at the root of that checkout.
+The following works directly with the published per-frequency data, with no
+launcher replacement:
+
+```bash
+for calc in FLQ_011 FLQ_015 FLQ_018 FLQ_032 FLQ_039; do
+    python3 plot_bz.py \
+        --data "$PWD/$calc/Data/bz_maps.npz" \
+        --output-root "$OUTPUT_ROOT" --calcs "$calc" \
+        --groups G0001,G0002,G0004 --harmonic 2 --component y \
+        --plots signed local interband --formats png pdf
+done
+```
+
+For one existing archive and images only, use `--output` instead of
+`--output-root` and specify `--calcs`:
+
+```bash
+python3 plot_bz.py \
+    --data FLQ_015/Data/bz_maps.npz \
+    --output "$OUTPUT_ROOT/FLQ_015/Img" --calcs FLQ_015 \
+    --groups G0001,G0002,G0004 --harmonic 2 --component y \
+    --plots signed local interband --formats png pdf
+```
+
+The BZ options are distinct from `--cmode` and `--verb` for the spectral plots.
+`--groups` accepts the stored multiplet identifiers; `--harmonic` selects a
+stored density harmonic for the exciton maps, while `interband` is the saved
+second-harmonic optical readout. The present optical projector retains `y`.
+`--phase-floor` masks near-zero full interband magnitudes in the phase map
+(default $10^{-3}$ of the row maximum). Each individual frequency figure uses
+its own colour limits; to compare absolute colours, use a combined atlas from
+a master archive with `--output` and several explicit `--calcs` values.
+
+The figures show (1) signed allocation of the global coherence norm, (2)
+positive local coherence norms and (3) full/retained interband magnitude and
+full interband phase. The 324 mesh nodes carry equal weights. These are not
+exciton populations, centre-of-mass exciton dispersion or individual ordered
+Floquet sideband-pair channels. The signed allocation can be negative, and
+its net sum is 100%; the interband optical summands add **as complex numbers**.
+
 ## Role of each Python script
 
 | Script | Role |
@@ -100,7 +187,9 @@ PLOT_SCRIPTS="chi_complex.py decomposition.py exciton_spectra.py" \
 | `resonance.py` | Reads the BSE catalogue and supplies labelled resonance overlays; no standalone image. |
 | `intraband.py` | Cumulative intraband sums and optional pathway matrices from its compatible pathway schema. |
 | `kernel_residual.py` | Separate reader for certified native-source/model tables. |
-| `momentum_maps.py` | Full-BZ and high-symmetry-path views from additional momentum-resolved samples and geometry. |
+| `momentum_maps.py` | Full-BZ and high-symmetry-path views from its own momentum-resolved schema (not `bz_maps.npz`). |
+| `plot_bz.py` | Full-BZ signed coherence allocations, local coherence norms and complex interband emission maps from `bz_maps.npz`. Supports single frequencies and common-scale atlases. |
+| `export_bz.py` | Builds the portable BZ archive from the original saved SHG analysis data; not needed when `bz_maps.npz` is already available. |
 | `pack_data.py` | Command-line utility to pack CSV tables into an NPZ archive. |
 | `common.py` | Shared arguments, table access, units and figure output; imported helper. |
 | `complex_plot.py` | Complex display transforms, circular phase plots and shared legends; imported helper. |
@@ -111,9 +200,10 @@ PLOT_SCRIPTS="chi_complex.py decomposition.py exciton_spectra.py" \
 
 The published candidate tables are handled by `plot_candidates_kappa.py`.
 They do not supply the certified native inputs expected by `kernel_residual.py`
-or the validated pathway schema of `intraband.py`. Full-BZ samples needed by
-`momentum_maps.py` are also absent from this snapshot. These availability limits
-cannot be resolved by changing a plotting flag.
+or the validated pathway schema of `intraband.py`. The published BZ data are intended for `plot_bz.py`. They do not supply the
+separate momentum schema required by `momentum_maps.py`, and cannot resolve
+individual ordered Floquet sideband-pair optical amplitudes. These availability
+limits cannot be resolved by changing a plotting flag.
 
 ## Read or customize the data
 
