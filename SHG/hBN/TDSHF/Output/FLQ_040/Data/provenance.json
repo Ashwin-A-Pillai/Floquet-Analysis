@@ -1,0 +1,148 @@
+{
+  "schema": "SHG-momentum-1",
+  "source_archive": "SHG_CSV_full.zip",
+  "calcs": [
+    "FLQ_040"
+  ],
+  "source_sha256": "84ecb75f80c831a52b5e57d2cd84d2d7af2e182d845a6bae80827d61d4ff12cc",
+  "bse_frame_id": "5638a673ce204590e84916ad56f05088140af53c528b208b293e7b5f46f5abcd",
+  "basis_gram_max_error": 3.852347576878498e-06,
+  "k_domain": "324 already symmetry-expanded full-BZ points; no scalar point-group copying used",
+  "harmonics": "rho(t0+tau)=sum_n rho[n] exp(-i n omega tau)",
+  "x_by_k": "x[n,lambda,k]=sum_vc conj(A[lambda,vck]) sqrt(w[k]) rho_cv[n,k]; sum_k x=X",
+  "local_group_norm": "sqrt(sum_lambda_in_G |x[n,lambda,k]|^2); not additive to sqrt(sum|X|^2)",
+  "signed_group_norm": "Re sum_lambda_in_G conj(X[n,lambda]) x[n,lambda,k]; sum_k equals group_norm_squared",
+  "signed_group_fraction": "signed_group_norm/group_norm_squared; sum_k=1; may be negative or >1; not probability",
+  "optical": "chi_full(k)=chi_scale_local*optical_prefactor_au*sqrt(w_k)*sum_vc[r_vc*v(+2)+conj(r_vc)*conj(v(-2))], v=sqrt(w)rho; optical_projector applied",
+  "optical_group": "replace v(n) with sum_lambda_in_G A_lambda X_lambda(n) in the same contraction",
+  "optical_units": "cm/statV per mesh point; complex sum over k, no additional k weight",
+  "channel_pair_availability": "No current-peak per-eta Floquet coefficients are included; eta-pair optical BZ maps cannot be inferred from integrated channel tables",
+  "plot_geometry": "2D Wigner-Seitz cell of the supplied reciprocal lattice, periodic translations only; no point-group symmetry imposed",
+  "mesh_resolution": [
+    18,
+    18,
+    1
+  ],
+  "normalization_warning": "sqrt(w) is already in transition_vectors. Only the raw transition dipole needs a further sqrt(w); the d0 dipoles already have it. Coherence maps receive no extra weight.",
+  "groups": [
+    {
+      "group_id": "G0001",
+      "states": [
+        1,
+        2
+      ],
+      "energy_eV": 6.00015664
+    },
+    {
+      "group_id": "G0002",
+      "states": [
+        3,
+        4
+      ],
+      "energy_eV": 6.86359954
+    },
+    {
+      "group_id": "G0003",
+      "states": [
+        5
+      ],
+      "energy_eV": 6.9388094
+    },
+    {
+      "group_id": "G0004",
+      "states": [
+        6
+      ],
+      "energy_eV": 7.00292015
+    },
+    {
+      "group_id": "G0005",
+      "states": [
+        7,
+        8
+      ],
+      "energy_eV": 7.10480571
+    },
+    {
+      "group_id": "G0006",
+      "states": [
+        9
+      ],
+      "energy_eV": 7.27537489
+    },
+    {
+      "group_id": "G0007",
+      "states": [
+        10,
+        11
+      ],
+      "energy_eV": 7.290214065000001
+    },
+    {
+      "group_id": "G0008",
+      "states": [
+        12,
+        13
+      ],
+      "energy_eV": 7.39128947
+    },
+    {
+      "group_id": "G0009",
+      "states": [
+        14
+      ],
+      "energy_eV": 7.3959374
+    },
+    {
+      "group_id": "G0010",
+      "states": [
+        15
+      ],
+      "energy_eV": 7.4607992
+    },
+    {
+      "group_id": "G0011",
+      "states": [
+        16,
+        17
+      ],
+      "energy_eV": 7.4758718
+    },
+    {
+      "group_id": "G0012",
+      "states": [
+        18
+      ],
+      "energy_eV": 7.4905663
+    },
+    {
+      "group_id": "G0013",
+      "states": [
+        19,
+        20
+      ],
+      "energy_eV": 7.5440218649999995
+    },
+    {
+      "group_id": "G0014",
+      "states": [
+        21,
+        22
+      ],
+      "energy_eV": 7.5921731
+    }
+  ],
+  "checks": [
+    {
+      "calc": "FLQ_040",
+      "photon_energy_eV": 6.903942330840419,
+      "k_points": 324,
+      "transition_count": 5184,
+      "X_sum_relative_error": 2.715930492779849e-16,
+      "signed_norm_sum_relative_error": 1.076517679495214e-16,
+      "full_interband_sum_relative_error": 6.640147689457029e-16,
+      "group_interband_sum_relative_error": 2.51047590359088e-16,
+      "dipole_identity_relative_error": 2.464339315460719e-16
+    }
+  ]
+}
