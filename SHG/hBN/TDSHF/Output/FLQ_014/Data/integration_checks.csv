@@ -1,0 +1,2 @@
+calc,photon_energy_eV,k_points,transition_count,X_sum_relative_error,signed_norm_sum_relative_error,full_interband_sum_relative_error,group_interband_sum_relative_error,dipole_identity_relative_error
+FLQ_014,3.1600991831848644,324,5184,1.9172354166186972e-16,1.768428694893014e-16,6.098708142142056e-16,1.3453311707080932e-16,2.464339315460719e-16

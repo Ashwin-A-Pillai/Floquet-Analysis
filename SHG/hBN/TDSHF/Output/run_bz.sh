@@ -1,47 +1,25 @@
 #!/usr/bin/env bash
 set -euo pipefail
-
 BASE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-OUTPUT_ROOT="${1:-${OUTPUT_ROOT:-$BASE/Output}}"
-if (( $# > 0 )); then shift; fi
+source "$BASE/plot_paths.sh"
+set_output_root "${1:-}"
+CALC="${2:-${calc:-${CALC:-FLQ_018}}}"
+validate_calc "$CALC"
+set_plot_data
+set_bz_data
 
-COMMON=(--output-root "$OUTPUT_ROOT" --groups G0001,G0002,G0004
-        --harmonic 2 --component y --plots signed local interband)
-MASTER="${BZ_DATA:-$BASE/Data/bz_maps.npz}"
+ARCHIVE="$BZ_DATA"
+if [[ -d "$ARCHIVE" ]]; then ARCHIVE="$ARCHIVE/$CALC/Data/bz_maps.npz"; fi
+[[ -f "$ARCHIVE" ]] || { echo "Missing BZ archive: $ARCHIVE" >&2; exit 1; }
+GROUPS_TO_PLOT="${GROUPS_TO_PLOT:-G0001,G0002,G0004}"
+COMPONENT="${COMPONENT:-y}"
+VERBOSITY="${VERBOSITY:-${verbosity:-light}}"
 
-if [[ -f "$MASTER" ]]; then
-    SELECTION=()
-    if (( $# > 0 )); then SELECTION=(--calcs "$@"); fi
-    python3 "$BASE/plot_bz.py" --data "$MASTER" "${COMMON[@]}" "${SELECTION[@]}"
-else
-    if [[ -n "${BZ_DATA:-}" ]]; then
-        echo "BZ_DATA does not exist: $MASTER" >&2
-        exit 1
-    fi
-    if (( $# == 0 )); then
-        shopt -s nullglob
-        for archive in "$BASE"/FLQ_*/Data/bz_maps.npz; do
-            calc_dir="$(dirname -- "$(dirname -- "$archive")")"
-            set -- "$@" "$(basename -- "$calc_dir")"
-        done
-    fi
-    if (( $# == 0 )); then
-        echo "No BZ data found in $BASE/Data or $BASE/FLQ_*/Data" >&2
-        exit 1
-    fi
-    for calc in "$@"; do
-        if [[ ! "$calc" =~ ^FLQ_[0-9]{3}$ ]]; then
-            echo "Invalid calculation identifier: $calc" >&2
-            exit 1
-        fi
-        archive="$BASE/$calc/Data/bz_maps.npz"
-        if [[ ! -f "$archive" ]]; then
-            echo "Missing published BZ archive: $archive" >&2
-            exit 1
-        fi
-    done
-    for calc in "$@"; do
-        python3 "$BASE/plot_bz.py" --data "$BASE/$calc/Data/bz_maps.npz" \
-            --calcs "$calc" "${COMMON[@]}"
-    done
-fi
+python3 "$BASE/plot_bz.py" --data "$ARCHIVE" --output-root "$OUTPUT_ROOT" \
+    --calcs "$CALC" --groups "$GROUPS_TO_PLOT" --harmonic 2 --component "$COMPONENT" \
+    --plots signed local interband --formats png pdf
+
+python3 "$BASE/interference.py" --data "$DATA" \
+    --bz-data "$OUTPUT_ROOT/$CALC/Data/bz_maps.npz" --output-root "$OUTPUT_ROOT" \
+    --calc "$CALC" --kind matrix --component "$COMPONENT" --groups "$GROUPS_TO_PLOT" \
+    --pair "${INTERFERENCE_PAIR:-G0001,G0002}" --verb "$VERBOSITY"
